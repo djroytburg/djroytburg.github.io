@@ -273,7 +273,7 @@ These are the *"try more models, sweep hyperparameters"* moves — reasonable hy
 </tr>
 </tbody>
 </table>
-<p>The clearest result is that <strong>variance is much larger across <em>papers<em> than across </em>models</em></strong>. 
+<p>The clearest result is that <strong>variance is much larger across <em>papers</em> than across <em>models</em></strong>. 
 Some papers are globally less "predictable" in their follow-up experiments. With 64 tries, the standard deviation across papers (0.158) is roughly 1.4 times that of the standard deviation across models (0.112). </p>
 <p>Conditional Misalignment is the example of a "tough" paper from those tested. No one model captures more than 2 of the 7 held-out claims. On the other hand, the union of proposals made for Prefill Awareness recover 10 of 12 claims (though no one model reaches this on its own), and all claims are recovered from Model Spec Midtraining.</p>
 <p>While Model Spec Midtraining runs the gamut of relevant generalization tests and "explores" most by varying the content of the spec, the Conditional Misalignment paper extends its primary findings to the particular technique of inoculation prompting, which is substantially less self-evident to the paper.</p>
