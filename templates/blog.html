@@ -7,14 +7,6 @@
   <article class="page">
     <h2 class="page-title">Blog</h2>
     
-    {% if all_tags %}
-    <div class="blog-tags-filter">
-      <button class="blog-tag active" data-tag="all">All</button>
-      {% for tag in all_tags %}
-      <button class="blog-tag" data-tag="{{ tag }}">{{ tag }}</button>
-      {% endfor %}
-    </div>
-    {% endif %}
     
     <div class="publications-list">
       {% for post in posts %}
@@ -33,13 +25,6 @@
             <p class="pub-authors">{{ post.subtitle }}</p>
             {% endif %}
             <p class="pub-venue">{{ post.formatted_date }}</p>
-            {% if post.tags %}
-            <div class="post-tags">
-              {% for tag in post.tags %}
-              <span class="post-tag">{{ tag }}</span>
-              {% endfor %}
-            </div>
-            {% endif %}
           </div>
         </div>
       </div>
@@ -49,54 +34,4 @@
     </div>
   </article>
   
-  <script>
-    // Multi-select tag filtering
-    let selectedTags = new Set(['all']);
-    
-    document.querySelectorAll('.blog-tag').forEach(btn => {
-      btn.addEventListener('click', function() {
-        const clickedTag = this.dataset.tag;
-        
-        if (clickedTag === 'all') {
-          // Clicking "All" clears other selections
-          selectedTags.clear();
-          selectedTags.add('all');
-          document.querySelectorAll('.blog-tag').forEach(b => b.classList.remove('active'));
-          this.classList.add('active');
-        } else {
-          // Remove "All" if selecting a specific tag
-          selectedTags.delete('all');
-          document.querySelector('.blog-tag[data-tag="all"]').classList.remove('active');
-          
-          // Toggle the clicked tag
-          if (selectedTags.has(clickedTag)) {
-            selectedTags.delete(clickedTag);
-            this.classList.remove('active');
-          } else {
-            selectedTags.add(clickedTag);
-            this.classList.add('active');
-          }
-          
-          // If no tags selected, revert to "All"
-          if (selectedTags.size === 0) {
-            selectedTags.add('all');
-            document.querySelector('.blog-tag[data-tag="all"]').classList.add('active');
-          }
-        }
-        
-        // Filter posts
-        document.querySelectorAll('.blog-post-item').forEach(post => {
-          const postTags = post.dataset.tags.split(',').filter(t => t);
-          
-          if (selectedTags.has('all')) {
-            post.style.display = '';
-          } else {
-            // Show post if it has ANY of the selected tags
-            const hasSelectedTag = postTags.some(tag => selectedTags.has(tag));
-            post.style.display = hasSelectedTag ? '' : 'none';
-          }
-        });
-      });
-    });
-  </script>
 {% endblock %}

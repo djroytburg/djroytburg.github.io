@@ -7,14 +7,13 @@
   "linkedin": "danijroytburg",
   "scholar": "2auZnbUAAAAJ",
   "bib": "roytburg",
-  "summary": "Master's student in the Machine Learning Department at Carnegie Mellon University focused on reliable and interpretable AI, multi-agent training paradigms, and activation-based model analysis.",
   "degrees": [
     {
       "degree": "M.S.",
       "school": "Carnegie Mellon University, School of Computer Science",
       "discipline": "Machine Learning",
       "year": 2027,
-      "note": "expected May 2027",
+      "note": "On leave; expected May 2027",
       "readers": [
         "Daphne Ippolito"
       ]
@@ -35,14 +34,24 @@
   ],
   "employment": [
     {
+      "title": "Fellow",
+      "affiliation": "Anthropic Fellows Program",
+      "location": "San Francisco, CA",
+      "start-month": "November",
+      "start-year": 2026,
+      "end-month": "February",
+      "end-year": 2027,
+      "description": "Researching alignment in multi-agent LLM systems."
+    },
+    {
       "title": "Research Fellow",
       "affiliation": "ML Alignment and Theory Scholars",
       "location": "Berkeley, CA",
       "start-month": "May",
       "start-year": 2026,
-      "end-month": "September",
+      "end-month": "November",
       "end-year": 2026,
-      "description": "Advised by Shi Feng. Developed persona-training methods which emulate midtraining for better model organisms and constitutions. Engineered evaluations across 100+ training runs on synthetic-document pipelines. Evaluated how tastefully frontier models can test ideas in safety research."
+      "description": "Advised by Shi Feng. Developed persona-training methods which emulate midtraining for better model organisms and constitutions. Engineered evaluations across 100+ training runs on synthetic-document pipelines. Released an independent evaluation of frontier models' ability to propose tasteful safety research."
     },
     {
       "title": "Research Assistant, DI Group",
@@ -60,7 +69,7 @@
       "start-year": 2025,
       "end-month": "February",
       "end-year": 2026,
-      "description": "Engineered activation profiles of language model evaluators to suppress self-preferential bias, applied to LLM routers (ICML 2026, MechInterp @ NeurIPS 2025). Winner of Mechanistic Router Interpretability Hackathon (40 submissions)."
+      "description": "Conducted evaluations of self-preference biases in LLMs (ICML 2026). Engineered activation profiles of language model evaluators to suppress self-preferential bias, applied to LLM routers (MechInterp, Eval-LLM @ NeurIPS 2025). Winner of Mechanistic Router Interpretability Hackathon (40 submissions)."
     },
     {
       "title": "Research Assistant, Digital Humanities Lab",
@@ -70,17 +79,17 @@
       "start-year": 2021,
       "end-month": "May",
       "end-year": 2025,
-      "description": "Designed and trained large-scale graph-text models; evaluated adversarial robustness of LLMs; built historical correspondence networks and dashboards."
+      "description": "Designed and trained terabyte-scale graph-text models of linguistic network propagation (ICWSM '25). Evaluated adversarial robustness of large language models' commonsense reasoning to distributional shift. Built historical correspondence networks and analytic dashboards (D3, Next.js), supported by PBS."
     },
     {
-      "title": "Internship - Business Technology Solutions",
+      "title": "Intern — Business Technology Solutions Associate",
       "affiliation": "ZS Associates",
       "location": "Evanston, IL",
       "start-month": "June",
       "start-year": 2024,
       "end-month": "August",
       "end-year": 2024,
-      "description": "Automated ETL pipelines and implemented synthetic-data imputation for compromised client data."
+      "description": "Automated ETL pipelines from diverse data sources for consumption forecasts of specialty neurological treatments. Consulted with clients directly on key marketing and distribution decisions using synthesized data."
     },
     {
       "title": "Intern — Machine Learning",
@@ -100,7 +109,7 @@
       "start-year": 2023,
       "end-month": "August",
       "end-year": 2023,
-      "description": "Built Amazon sales data visualizations and automated analytics with GCP BigQuery and BERT-based embedding search."
+      "description": "Constructed Amazon sales data visualization, oversight, and reporting tools in Microsoft Power BI. Forecasted trends in spices using NLP models at scale for classification tasks with Google Cloud Platform."
     },
     {
       "title": "Research Assistant, Mediacloud Lab",
@@ -110,15 +119,16 @@
       "start-year": 2022,
       "end-month": "October",
       "end-year": 2022,
-      "description": "Extended NER to long-tail ethnics cuisines using Bon Appetit data."
+      "description": "Fine-tuned and evaluated named entity recognition components in spaCy models to improve performance on foreign-language food terms in Bon Appetit articles. Supervised by Rahul Bhargava."
     }
   ],
   "bibliometrics": {
 
   },
   "bibliography": {
-    "under-review": ["nutter2026grafting"],
+    "under-review": [],
     "conference-papers": [
+      "nutter2026grafting",
       "roytburg2026disentangling",
       "roytburg2026-legibility",
       "roytburg2026-narcissists",
@@ -131,7 +141,7 @@
   "teaching": [],
   "awards": [
     {
-      "title": "Best Paper Award, COLM Social Simulation Workshop",
+      "title": "Best Student Paper Award, COLM Social Simulation Workshop",
       "year": 2026
     },
     {
@@ -145,6 +155,20 @@
     {
         "title": "Winner, Martian Research Mechanistic Interpretability Hackathon",
         "year": 2025
+    }
+  ],
+  "service": [
+    {
+      "title": "Executive Board Member, CMU AI Safety Initiative",
+      "start-month": "January",
+      "start-year": 2026
+    },
+    {
+      "title": "Policy Debate Coach, New Trier High School District",
+      "start-month": "September",
+      "start-year": 2021,
+      "end-month": "September",
+      "end-year": 2023
     }
   ],
   "skills": [

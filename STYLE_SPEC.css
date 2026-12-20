@@ -7,10 +7,12 @@
  *
  * Core character:
  * - Quiet, editorial, compact, and highly legible—not app-like or bubbly.
- * - Inter is the reading face; use Light (300) for long-form prose.
- * - EB Garamond supplies editorial warmth for names, titles, and callouts.
- * - Ubuntu Mono is an accent face for mastheads, navigation, code, and article
- *   hierarchy. Do not use it for paragraphs.
+ * - Geist is the reading face; use Light (300) for long-form prose and 600–700
+ *   for paper and post titles.
+ * - Geist Mono Bold is the display face for the name and page titles, and the
+ *   accent face for mastheads, navigation, code, and article hierarchy. Do not
+ *   use it for paragraphs. There is no serif.
+ * - Faces are set once as --font-display / --font-sans / --font-mono in :root.
  * - Dark mode uses neutral near-black plus pure-white primary text. Avoid the
  *   muddy charcoal/gray combination.
  * - Keep reading columns deliberately narrow and whitespace generous.
@@ -19,8 +21,7 @@
  * - Do not add floating media players or other persistent decorative chrome.
  *
  * Required Google Fonts:
- * EB Garamond 400–700 (roman/italic), Inter 300–600 (roman/italic), and
- * Ubuntu Mono 400/700.
+ * Geist 300–700 and Geist Mono 400/700.
  */
 
 :root{

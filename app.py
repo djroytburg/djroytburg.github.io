@@ -213,12 +213,6 @@ def publications():
     )
 
 
-@app.route('/cv')
-def cv():
-    cv_content = generate_cv_html()
-    return render_template('cv.html', cv_content=cv_content)
-
-
 @app.route('/research')
 def research():
     return render_template('research.html')

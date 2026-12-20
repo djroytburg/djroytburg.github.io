@@ -21,7 +21,7 @@ def date(job, prefix):
     return f"{job[prefix+'-month']} {job[prefix+'-year']}"
 
 print(r'''\documentclass[10pt,letterpaper]{article}
-\usepackage[margin=0.65in]{geometry}
+\usepackage[margin=0.5in]{geometry}
 \usepackage{fontspec,xcolor,titlesec,needspace,fancyhdr}
 \setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
 \setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
@@ -35,31 +35,36 @@ print(r'''\documentclass[10pt,letterpaper]{article}
 \setlength{\parskip}{2pt}
 \setlength{\emergencystretch}{2em}
 \titleformat{\section}{\large\bfseries\color{accent}}{}{0pt}{}[\vspace{-4pt}\rule{\linewidth}{0.4pt}]
-\titlespacing*{\section}{0pt}{10pt}{5pt}
+\titlespacing*{\section}{0pt}{6pt}{3pt}
 \pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
 \fancyfoot[L]{\scriptsize\sffamily\color{muted}Dani Roytburg · Curriculum Vitae}
 \fancyfoot[R]{\scriptsize\sffamily\color{muted}\thepage}
 \begin{document}
-{\Huge\bfseries Dani Roytburg}\hfill{\small\sffamily\color{muted}CURRICULUM VITAE}\par
+{\Huge\bfseries Dani Roytburg}\par
 ''')
 print(r'{\small\sffamily '+ ' · '.join([link('mailto:'+cv['email'],cv['email']),link('https://'+cv['www'],cv['www']),link('https://github.com/'+cv['github'],'GitHub'),link('https://scholar.google.com/citations?user='+cv['scholar'],'Google Scholar')])+r'}\par')
-print(esc(cv['summary']))
+if cv.get('summary'):
+    print(esc(cv['summary']))
 section('Education')
 for d in cv['degrees']:
     print(r'\textbf{'+esc(d['school'])+r'}\hfill '+esc(d.get('note',d['year']))+r'\par')
     print(esc(d['degree']+' in '+d['discipline'])+(r' · \textit{'+esc(d['honors'])+'}' if d.get('honors') else '')+r'\par')
 section('Research & Professional Experience')
 for job in cv['employment']:
-    print(r'\Needspace{5\baselineskip}')
+    print(r'\Needspace{4\baselineskip}')
     title=job['title']
     print(r'\textbf{'+esc(job['affiliation'])+r'}\hfill {\small\sffamily '+esc(date(job,'start')+' – '+(date(job,'end') if 'end-year' in job else 'Present'))+r'}\par')
-    print(r'{\small\sffamily\color{muted}'+esc(title+' · '+job['location'])+r'}\par')
-    print(esc(job['description'])+r'\par\vspace{3pt}')
+    print(r'{\small\sffamily\color{muted}'+esc(' · '.join(part for part in [title, job.get('location')] if part))+r'}\par')
+    if job.get('description'):
+        print(esc(job['description'])+r'\par')
+    print(r'\vspace{3pt}')
 print(r'\newpage')
 section('Publications')
 print(r'{\small\sffamily\color{muted}* Equal contribution / co-first authorship.}\par')
 for group,label in [('under-review','Under review'),('conference-papers','Conference & workshop papers')]:
-    print(r'\vspace{5pt}{\sffamily\bfseries '+esc(label)+r'}\par')
+    if not cv['bibliography'].get(group):
+        continue
+    print(r'\vspace{3pt}{\sffamily\bfseries '+esc(label)+r'}\par')
     for key in cv['bibliography'].get(group,[]):
         e=entries[key];m=meta.get(key,{})
         authors=[]
@@ -80,11 +85,15 @@ for group,label in [('under-review','Under review'),('conference-papers','Confer
             if url:
                 if not url.startswith('http'):url='https://djroytburg.github.io/'+url
                 links.append(link(url,label))
-        print(r'{\small\sffamily '+' · '.join(links)+r'}\par\vspace{3pt}')
+        print(r'{\small\sffamily '+' · '.join(links)+r'}\par\vspace{1pt}')
 section('Awards')
 for award in cv['awards']:
     years=award.get('year',', '.join(map(str,award.get('years',[]))))
     print(esc(award['title'])+r'\hfill '+esc(years)+r'\par')
+section('Leadership & Service')
+for role in cv.get('service', []):
+    end = date(role, 'end') if 'end-year' in role else 'Present'
+    print(esc(role['title']) + r'\hfill ' + esc(date(role, 'start') + ' – ' + end) + r'\par')
 section('Technical Skills')
 print(esc(' · '.join(cv['skills'])))
 print(r'\end{document}')

@@ -4,7 +4,7 @@
 Usage: python render_static.py
 
 This creates `docs/index.html`, `docs/research.html`, `docs/publications.html`,
-`docs/cv.html`, `docs/blog.html` and copies the `static/` folder to `docs/static/`.
+`docs/blog.html` and copies the `static/` folder to `docs/static/`.
 Then you can publish the `docs/` folder with GitHub Pages (branch: master, folder: docs).
 """
 
@@ -38,10 +38,6 @@ PAGES = {
     'publications': {
         'title': 'Publications',
         'body': 'A list of publications will go here. Link to PDFs or external pages as desired.'
-    },
-    'cv': {
-        'title': 'Curriculum Vitae',
-        'body': 'Link to your CV (PDF) or provide a short biography and a download link.'
     },
     'blog': {
         'title': 'Blog',
@@ -575,7 +571,6 @@ def make_env():
             'index': 'index.html',
             'research': 'research.html',
             'publications': 'publications.html',
-            'cv': 'cv.html',
             'blog': 'blog.html'
         }
         return routes.get(endpoint, '#')
@@ -600,9 +595,6 @@ def render_templates():
         with open(os.path.join(redirect_dir, 'index.html'), 'w', encoding='utf-8') as f:
             f.write(redirect_t.render(destination=destination))
 
-    # Generate CV content from cv.json
-    cv_content = load_cv_content()
-
     # Load publications with metadata
     publications, has_equal_contrib = load_publications()
 
@@ -616,10 +608,7 @@ def render_templates():
         template_name = f"{slug}.html"
         try:
             t = env.get_template(template_name)
-            # Pass cv_content for the CV page
-            if slug == 'cv':
-                html = t.render(cv_content=cv_content, title='CV')
-            elif slug == 'publications':
+            if slug == 'publications':
                 html = t.render(publications=publications, has_equal_contrib=has_equal_contrib, title='Publications')
             elif slug == 'blog':
                 html = t.render(posts=blog_posts, all_tags=all_tags, title='Blog')
